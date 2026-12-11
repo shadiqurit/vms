@@ -234,14 +234,7 @@ CREATE OR REPLACE PROCEDURE prc_mushak_9_1_report (
         sys.htp.p('
         <div class="m91-header">
             <div class="m91-logo-box">
-                <svg viewBox="0 0 120 120" width="76" height="76" xmlns="http://www.w3.org/2000/svg" aria-label="Government of Bangladesh">
-                    <circle cx="60" cy="60" r="56" fill="#006a4e" stroke="#222" stroke-width="1.5"/>
-                    <circle cx="60" cy="60" r="41" fill="#f42a41" stroke="#fff" stroke-width="2"/>
-                    <circle cx="60" cy="60" r="53" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2,2"/>
-                    <path d="M60 27 L67 45 L85 45 L70 55 L76 73 L60 62 L44 73 L50 55 L35 45 L53 45 Z" fill="#f9d616" opacity="0.9"/>
-                    <text x="60" y="16" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold">গণপ্রজাতন্ত্রী বাংলাদেশ</text>
-                    <text x="60" y="110" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold">সরকার</text>
-                </svg>
+                <img src="' || v('APP_FILES') || 'bd_govt_logo.png" alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার" style="width:78px;height:auto;">
             </div>
             <div class="m91-title-box">
                 <div class="m91-govt">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার,</div>
@@ -1317,44 +1310,44 @@ BEGIN
     sys.htp.p('<div class="m91-page">');
     render_header(1, 3);
 
-    -- অংশ-১ঃ করদাতার তথ্য
+    -- অংশ-১: করদাতার তথ্য
     sys.htp.p('
     <table class="m91-tbl">
-        <tr><td colspan="3" class="m91-sec-hdr">অংশ-১ঃ করদাতার তথ্য</td></tr>
+        <tr><td colspan="3" class="m91-sec-hdr">অংশ-১: করদাতার তথ্য</td></tr>
         <tr>
             <td style="width:38%;">(১) ব্যবসায় সনাক্তকরণ সংখ্যা (ই-বিন)</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td>' || apex_escape.html(l_vat_reg_nos) || '</td>
         </tr>
         <tr>
             <td>(২) করদাতার নাম</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td class="m91-bold">' || apex_escape.html(l_company_name) || '</td>
         </tr>
         <tr>
             <td>(৩) করদাতার ঠিকানা</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td>' || apex_escape.html(l_address) || '</td>
         </tr>
         <tr>
             <td>(৪) ব্যবসার প্রকৃতি</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td>Private Limited</td>
         </tr>
         <tr>
             <td>(৫) অর্থনৈতিক কার্যক্রম এর প্রকৃতি</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td>Manufacturing, Retail/Wholesale Trading, Imports &amp; Export</td>
         </tr>
     </table>');
 
-    -- অংশ-২ঃ দাখিলপত্র জমার তথ্য
+    -- অংশ-২: দাখিলপত্র জমার তথ্য
     sys.htp.p('
     <table class="m91-tbl">
-        <tr><td colspan="3" class="m91-sec-hdr">অংশ-২ঃ দাখিলপত্র জমার তথ্য</td></tr>
+        <tr><td colspan="3" class="m91-sec-hdr">অংশ-২: দাখিলপত্র জমার তথ্য</td></tr>
         <tr>
             <td style="width:38%;">(১) কর মেয়াদ</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td>
                 <span style="display:inline-block;width:55px;">মাস</span>
                 <span class="m91-bold" style="display:inline-block;width:110px;">' || apex_escape.html(l_month) || '</span>
@@ -1365,7 +1358,7 @@ BEGIN
         </tr>
         <tr>
             <td style="vertical-align:top;">(২) দাখিলপত্রের প্রকার<br>[অনুগ্রহ করিয়া প্রযোজ্যটিতে টিক দিন]</td>
-            <td class="m91-colon" style="vertical-align:top;">ঃ</td>
+            <td class="m91-colon" style="vertical-align:top;">:</td>
             <td>
                 <div class="m91-chk-row"><span>(ক) মূল দাখিলপত্র (ধারা ৬৪)</span><span class="m91-chk"></span></div>
                 <div class="m91-chk-row"><span>(খ) দেরিতে প্রদত্ত দাখিলপত্র (ধারা-৬৫)</span><span class="m91-chk"></span></div>
@@ -1375,7 +1368,7 @@ BEGIN
         </tr>
         <tr>
             <td>(৩) বিগত করমেয়াদে কোন কার্যক্রম</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td>
                 <div style="text-align:center;margin-bottom:2px;">
                     <span class="m91-chk" style="margin-right:8px;">&#10003;</span>
@@ -1388,15 +1381,15 @@ BEGIN
         </tr>
         <tr>
             <td>(৪) পেশের তারিখ</td>
-            <td class="m91-colon">ঃ</td>
+            <td class="m91-colon">:</td>
             <td class="m91-bold" style="padding-left:45px;">' || l_submit_date || '</td>
         </tr>
     </table>');
 
-    -- অংশ-৩ঃ সরবরাহ প্রদান-প্রদেয় কর
+    -- অংশ-৩: সরবরাহ প্রদান-প্রদেয় কর
     sys.htp.p('
     <table class="m91-tbl">
-        <tr><td colspan="7" class="m91-sec-hdr">অংশ-৩ঃ সরবরাহ প্রদান-প্রদেয় কর</td></tr>
+        <tr><td colspan="7" class="m91-sec-hdr">অংশ-৩: সরবরাহ প্রদান-প্রদেয় কর</td></tr>
         <tr class="m91-col-hdr">
             <td colspan="2" style="width:39%;">সরবরাহের প্রকৃতি</td>
             <td style="width:7%;">নোট</td>
@@ -1480,10 +1473,10 @@ BEGIN
         </tr>
     </table>');
 
-    -- অংশ-৪ঃ ক্রয়-উপকরণ কর (Header + Instructions + Notes 10-18)
+    -- অংশ-৪: ক্রয়-উপকরণ কর (Header + Instructions + Notes 10-18)
     sys.htp.p('
     <table class="m91-tbl" style="margin-bottom:0;">
-        <tr><td class="m91-sec-hdr">অংশ-৪ঃ ক্রয়-উপকরণ কর</td></tr>
+        <tr><td class="m91-sec-hdr">অংশ-৪: ক্রয়-উপকরণ কর</td></tr>
     </table>
     <div class="m91-inst-box">
         ১) আপনার সরবরাহকৃত সকল পণ্য যদি আদর্শ হারে হয়, সেক্ষেত্রে নোট ১০-২০ পূরণ করুন।<br>
@@ -1618,10 +1611,10 @@ BEGIN
         </tr>
     </table>');
 
-    -- অংশ-৫ঃ বৃদ্ধিকারী সমন্বয় (মূল্য সংযোজন কর)
+    -- অংশ-৫: বৃদ্ধিকারী সমন্বয় (মূল্য সংযোজন কর)
     sys.htp.p('
     <table class="m91-tbl">
-        <tr><td colspan="4" class="m91-sec-hdr">অংশ-৫ঃ বৃদ্ধিকারী সমন্বয় (মূল্য সংযোজন কর)</td></tr>
+        <tr><td colspan="4" class="m91-sec-hdr">অংশ-৫: বৃদ্ধিকারী সমন্বয় (মূল্য সংযোজন কর)</td></tr>
         <tr class="m91-col-hdr">
             <td style="width:63%;text-align:left;">সমন্বয় ঘটনা</td>
             <td style="width:7%;">নোট</td>
@@ -1662,10 +1655,10 @@ BEGIN
         </tr>
     </table>');
 
-    -- অংশ-৬ঃ হ্রাসকারী সমন্বয় (মূল্য সংযোজন কর)
+    -- অংশ-৬: হ্রাসকারী সমন্বয় (মূল্য সংযোজন কর)
     sys.htp.p('
     <table class="m91-tbl">
-        <tr><td colspan="4" class="m91-sec-hdr">অংশ-৬ঃ হ্রাসকারী সমন্বয় (মূল্য সংযোজন কর )</td></tr>
+        <tr><td colspan="4" class="m91-sec-hdr">অংশ-৬: হ্রাসকারী সমন্বয় (মূল্য সংযোজন কর )</td></tr>
         <tr class="m91-col-hdr">
             <td style="width:63%;">সমন্বয় ঘটনা</td>
             <td style="width:7%;">নোট</td>
@@ -1706,7 +1699,7 @@ BEGIN
         </tr>
     </table>');
 
-    -- অংশ-৭ঃ নীট কর হিসাব (Notes 34 - 45)
+    -- অংশ-৭: নীট কর হিসাব (Notes 34 - 45)
     sys.htp.p('
     <table class="m91-tbl">
         <tr><td colspan="3" class="m91-sec-hdr">অংশ-৭ নীট কর হিসাব</td></tr>

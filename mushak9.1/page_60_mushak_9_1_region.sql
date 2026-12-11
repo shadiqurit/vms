@@ -19,14 +19,15 @@ DECLARE
 
     PROCEDURE hdr(p PLS_INTEGER) IS
     BEGIN
-        sys.htp.p('<div class="m91-header"><div class="m91-logo-box"><svg viewBox="0 0 120 120" width="76" height="76" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="#006a4e" stroke="#222" stroke-width="1.5"/><circle cx="60" cy="60" r="41" fill="#f42a41" stroke="#fff" stroke-width="2"/><circle cx="60" cy="60" r="53" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2,2"/><path d="M60 27L67 45H85L70 55L76 73L60 62L44 73L50 55L35 45H53Z" fill="#f9d616" opacity=".9"/><text x="60" y="16" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="bold">গণপ্রজাতন্ত্রী বাংলাদেশ</text><text x="60" y="110" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="bold">সরকার</text></svg></div><div class="m91-title-box"><div class="m91-govt">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার,</div><div class="m91-nbr">জাতীয় রাজস্ব বোর্ড, ঢাকা।</div><div class="m91-form-title">মূল্য সংযোজন কর দাখিলপত্র</div><div class="m91-rule">[বিধি ৪৭ এর উপ-বিধি (১) দ্রষ্টব্য]</div></div><div class="m91-meta-box"><div class="m91-page-no">Page '||p||' of 3</div><div class="m91-pill">মূসক-৯.১</div></div></div>');
+        -- Upload bd_govt_logo.png to APEX Shared Components -> Static Application Files
+        sys.htp.p('<div class="m91-header"><div class="m91-logo-box"><img src="'||v('APP_FILES')||'bd_govt_logo.png" alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার" style="width:78px;height:auto;"></div><div class="m91-title-box"><div class="m91-govt">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার,</div><div class="m91-nbr">জাতীয় রাজস্ব বোর্ড, ঢাকা।</div><div class="m91-form-title">মূল্য সংযোজন কর দাখিলপত্র</div><div class="m91-rule">[বিধি ৪৭ এর উপ-বিধি (১) দ্রষ্টব্য]</div></div><div class="m91-meta-box"><div class="m91-page-no">Page '||p||' of 3</div><div class="m91-pill">মূসক-৯.১</div></div></div>');
     END;
 BEGIN
     -- Call Database Procedure (all SQL queries & formulas live in PKG_MUSHAK_9_1)
     pkg_mushak_9_1.get_report_data(
         p_company_id => TO_NUMBER(:G_COMPANY_ID),
-        p_date1      => :P60_DATE1,
-        p_date2      => :P60_DATE2,
+        p_date1      => :P60_FROM_DATE,
+        p_date2      => :P60_TO_DATE,
         p_data       => d
     );
 
@@ -36,28 +37,28 @@ BEGIN
     sys.htp.p('<div class="m91-page">');
     hdr(1);
 
-    -- অংশ-১ঃ করদাতার তথ্য
+    -- অংশ-১: করদাতার তথ্য
     sys.htp.p('<table class="m91-tbl">
-<tr><td colspan="3" class="m91-sec-hdr">অংশ-১ঃ করদাতার তথ্য</td></tr>
-<tr><td style="width:38%;">(১) ব্যবসায় সনাক্তকরণ সংখ্যা (ই-বিন)</td><td class="m91-colon">ঃ</td><td>'||e(d.vat_reg_nos)||'</td></tr>
-<tr><td>(২) করদাতার নাম</td><td class="m91-colon">ঃ</td><td class="m91-bold">'||e(d.company_name)||'</td></tr>
-<tr><td>(৩) করদাতার ঠিকানা</td><td class="m91-colon">ঃ</td><td>'||e(d.address)||'</td></tr>
-<tr><td>(৪) ব্যবসার প্রকৃতি</td><td class="m91-colon">ঃ</td><td>Private Limited</td></tr>
-<tr><td>(৫) অর্থনৈতিক কার্যক্রম এর প্রকৃতি</td><td class="m91-colon">ঃ</td><td>Manufacturing, Retail/Wholesale Trading, Imports &amp; Export</td></tr>
+<tr><td colspan="3" class="m91-sec-hdr">অংশ-১: করদাতার তথ্য</td></tr>
+<tr><td style="width:38%;">(১) ব্যবসায় সনাক্তকরণ সংখ্যা (ই-বিন)</td><td class="m91-colon">:</td><td>'||e(d.vat_reg_nos)||'</td></tr>
+<tr><td>(২) করদাতার নাম</td><td class="m91-colon">:</td><td class="m91-bold">'||e(d.company_name)||'</td></tr>
+<tr><td>(৩) করদাতার ঠিকানা</td><td class="m91-colon">:</td><td>'||e(d.address)||'</td></tr>
+<tr><td>(৪) ব্যবসার প্রকৃতি</td><td class="m91-colon">:</td><td>Private Limited</td></tr>
+<tr><td>(৫) অর্থনৈতিক কার্যক্রম এর প্রকৃতি</td><td class="m91-colon">:</td><td>Manufacturing, Retail/Wholesale Trading, Imports &amp; Export</td></tr>
 </table>');
 
-    -- অংশ-২ঃ দাখিলপত্র জমার তথ্য
+    -- অংশ-২: দাখিলপত্র জমার তথ্য
     sys.htp.p('<table class="m91-tbl">
-<tr><td colspan="3" class="m91-sec-hdr">অংশ-২ঃ দাখিলপত্র জমার তথ্য</td></tr>
-<tr><td style="width:38%;">(১) কর মেয়াদ</td><td class="m91-colon">ঃ</td><td><span style="display:inline-block;width:55px;">মাস</span><span class="m91-bold" style="display:inline-block;width:110px;">'||e(d.m_month)||'</span><span style="display:inline-block;width:25px;text-align:center;">/</span><span style="display:inline-block;width:45px;">বছর</span><span class="m91-bold">'||e(d.y_year)||'</span></td></tr>
-<tr><td style="vertical-align:top;">(২) দাখিলপত্রের প্রকার<br>[অনুগ্রহ করিয়া প্রযোজ্যটিতে টিক দিন]</td><td class="m91-colon" style="vertical-align:top;">ঃ</td><td><div class="m91-chk-row"><span>(ক) মূল দাখিলপত্র (ধারা ৬৪)</span><span class="m91-chk"></span></div><div class="m91-chk-row"><span>(খ) দেরিতে প্রদত্ত দাখিলপত্র (ধারা-৬৫)</span><span class="m91-chk"></span></div><div class="m91-chk-row"><span>(গ) সংশোধিত দাখিলপত্র (ধারা ৬৬)</span><span class="m91-chk"></span></div><div class="m91-chk-row"><span>(ঘ) পূর্ণ অতিরিক্ত বা বিকল্প দাখিলপত্র (ধারা ৬৭)</span><span class="m91-chk"></span></div></td></tr>
-<tr><td>(৩) বিগত করমেয়াদে কোন কার্যক্রম</td><td class="m91-colon">ঃ</td><td><div style="text-align:center;margin-bottom:2px;"><span class="m91-chk" style="margin-right:8px;">&#10003;</span><span style="margin-right:90px;">হ্যাঁ</span><span class="m91-chk" style="margin-right:8px;"></span><span>না</span></div><div style="text-align:center;font-size:11.5px;">[যদি না হয় তাহা হইলে অংশ-১,২ এবং ১২ পূরণ করুন]</div></td></tr>
-<tr><td>(৪) পেশের তারিখ</td><td class="m91-colon">ঃ</td><td class="m91-bold" style="padding-left:45px;">'||d.submit_date||'</td></tr>
+<tr><td colspan="3" class="m91-sec-hdr">অংশ-২: দাখিলপত্র জমার তথ্য</td></tr>
+<tr><td style="width:38%;">(১) কর মেয়াদ</td><td class="m91-colon">:</td><td><span style="display:inline-block;width:55px;">মাস</span><span class="m91-bold" style="display:inline-block;width:110px;">'||e(d.m_month)||'</span><span style="display:inline-block;width:25px;text-align:center;">/</span><span style="display:inline-block;width:45px;">বছর</span><span class="m91-bold">'||e(d.y_year)||'</span></td></tr>
+<tr><td style="vertical-align:top;">(২) দাখিলপত্রের প্রকার<br>[অনুগ্রহ করিয়া প্রযোজ্যটিতে টিক দিন]</td><td class="m91-colon" style="vertical-align:top;">:</td><td><div class="m91-chk-row"><span>(ক) মূল দাখিলপত্র (ধারা ৬৪)</span><span class="m91-chk"></span></div><div class="m91-chk-row"><span>(খ) দেরিতে প্রদত্ত দাখিলপত্র (ধারা-৬৫)</span><span class="m91-chk"></span></div><div class="m91-chk-row"><span>(গ) সংশোধিত দাখিলপত্র (ধারা ৬৬)</span><span class="m91-chk"></span></div><div class="m91-chk-row"><span>(ঘ) পূর্ণ অতিরিক্ত বা বিকল্প দাখিলপত্র (ধারা ৬৭)</span><span class="m91-chk"></span></div></td></tr>
+<tr><td>(৩) বিগত করমেয়াদে কোন কার্যক্রম</td><td class="m91-colon">:</td><td><div style="text-align:center;margin-bottom:2px;"><span class="m91-chk" style="margin-right:8px;">&#10003;</span><span style="margin-right:90px;">হ্যাঁ</span><span class="m91-chk" style="margin-right:8px;"></span><span>না</span></div><div style="text-align:center;font-size:11.5px;">[যদি না হয় তাহা হইলে অংশ-১,২ এবং ১২ পূরণ করুন]</div></td></tr>
+<tr><td>(৪) পেশের তারিখ</td><td class="m91-colon">:</td><td class="m91-bold" style="padding-left:45px;">'||d.submit_date||'</td></tr>
 </table>');
 
-    -- অংশ-৩ঃ সরবরাহ প্রদান-প্রদেয় কর
+    -- অংশ-৩: সরবরাহ প্রদান-প্রদেয় কর
     sys.htp.p('<table class="m91-tbl">
-<tr><td colspan="7" class="m91-sec-hdr">অংশ-৩ঃ সরবরাহ প্রদান-প্রদেয় কর</td></tr>
+<tr><td colspan="7" class="m91-sec-hdr">অংশ-৩: সরবরাহ প্রদান-প্রদেয় কর</td></tr>
 <tr class="m91-col-hdr"><td colspan="2" style="width:39%;">সরবরাহের প্রকৃতি</td><td style="width:7%;">নোট</td><td style="width:17%;">মূল্য (ক)</td><td style="width:14%;">এসডি (খ)</td><td style="width:16%;">মূসক (গ)</td><td style="width:7%;">সাবফর্ম</td></tr>
 <tr><td rowspan="2" style="width:19%;">শূন্যহার বিশিষ্ট<br>পণ্য/সেবা</td><td style="width:20%;">সরাসরি রপ্তানি</td><td class="m91-c">১</td><td class="m91-r">'||f(d.v1,FALSE,FALSE)||'</td><td class="m91-r">&nbsp;</td><td class="m91-r">&nbsp;</td><td class="m91-c">ক</td></tr>
 <tr><td>প্রচ্ছন্ন রপ্তানি</td><td class="m91-c">২</td><td class="m91-r">'||f(d.v2,FALSE)||'</td><td class="m91-r">&nbsp;</td><td class="m91-r">&nbsp;</td><td class="m91-c">ক</td></tr>
@@ -70,8 +71,8 @@ BEGIN
 <tr class="m91-tot-row"><td colspan="2">মোট বিক্রয়মূল্য ও মোট প্রদেয় কর</td><td class="m91-c">৯</td><td class="m91-r">'||f(d.v9new)||'</td><td class="m91-r">'||f(d.v9bnew)||'</td><td class="m91-r">'||f(d.v9anew)||'</td><td class="m91-c">&nbsp;</td></tr>
 </table>');
 
-    -- অংশ-৪ঃ ক্রয়-উপকরণ কর (Notes 10 - 18)
-    sys.htp.p('<table class="m91-tbl" style="margin-bottom:0;"><tr><td class="m91-sec-hdr">অংশ-৪ঃ ক্রয়-উপকরণ কর</td></tr></table>
+    -- অংশ-৪: ক্রয়-উপকরণ কর (Notes 10 - 18)
+    sys.htp.p('<table class="m91-tbl" style="margin-bottom:0;"><tr><td class="m91-sec-hdr">অংশ-৪: ক্রয়-উপকরণ কর</td></tr></table>
 <div class="m91-inst-box">১) আপনার সরবরাহকৃত সকল পণ্য যদি আদর্শ হারে হয়, সেক্ষেত্রে নোট ১০-২০ পূরণ করুন।<br>২) আপনার সরবরাহকৃত সকল পণ্য যদি আদর্শ হারে না হয়, অথবা ধারা ৪৬ এ বর্ণিত সময়ের মধ্যে রেয়াত না নিলে সেক্ষেত্রে নোট ২১-২২ পূরণ করুন।<br>৩) আপনার সরবরাহকৃত সকল পণ্য যদি আদর্শ হারের এবং আদর্শ হার ব্যতিত উভয় হয়, সেক্ষেত্রে আদর্শ হারের পণ্য উৎপাদন বা সরবরাহে ব্যবহৃত উপকরণের জন্য নোট ১০-২০ পূরণ করুন এবং আদর্শ হার ব্যতিত অন্যান্য হারের জন্য নোট ২১-২২ পূরণ করুন এবং ব্যবহার অনুযায়ী উপকরণ মূল্য উল্লেখ করুন।</div>
 <table class="m91-tbl">
 <tr class="m91-col-hdr"><td colspan="2" style="width:39%;">ক্রয়ের প্রকৃতি</td><td style="width:7%;">নোট</td><td style="width:22%;">মূল্য (ক)</td><td style="width:24%;">মূসক (খ)</td><td style="width:8%;">সাবফর্ম নং</td></tr>
@@ -99,9 +100,9 @@ BEGIN
 <tr><td colspan="2" class="m91-bold" style="font-size:13px;">মোট উপকরণ কর রেয়াত</td><td class="m91-c">২৩</td><td class="m91-r">'||f(d.v23new)||'</td><td class="m91-r">'||f(d.v23anew)||'</td><td class="m91-c">&nbsp;</td></tr>
 </table>');
 
-    -- অংশ-৫ঃ বৃদ্ধিকারী সমন্বয় (Notes 24 - 28)
+    -- অংশ-৫: বৃদ্ধিকারী সমন্বয় (Notes 24 - 28)
     sys.htp.p('<table class="m91-tbl">
-<tr><td colspan="4" class="m91-sec-hdr">অংশ-৫ঃ বৃদ্ধিকারী সমন্বয় (মূল্য সংযোজন কর)</td></tr>
+<tr><td colspan="4" class="m91-sec-hdr">অংশ-৫: বৃদ্ধিকারী সমন্বয় (মূল্য সংযোজন কর)</td></tr>
 <tr class="m91-col-hdr"><td style="width:63%;text-align:left;">সমন্বয় ঘটনা</td><td style="width:7%;">নোট</td><td style="width:23%;">পরিমাণ</td><td style="width:7%;">সাবফর্ম নং</td></tr>
 <tr><td>সরবরাহ গ্রহীতা কর্তৃক উৎসে কর্তনের জন্য</td><td class="m91-c">২৪</td><td class="m91-r">'||f(d.v13)||'</td><td class="m91-c">ঘ</td></tr>
 <tr><td>ব্যাংকিং চ্যানেলে মূল্য পরিশোধিত হয় নাই এমন সরবরাহের জন্য</td><td class="m91-c">২৫</td><td class="m91-r">'||f(d.v14)||'</td><td class="m91-c">&nbsp;</td></tr>
@@ -110,9 +111,9 @@ BEGIN
 <tr class="m91-tot-row"><td>মোট বৃদ্ধিকারী সমন্বয় (২৪+২৫+২৬+২৭)</td><td class="m91-c">২৮</td><td class="m91-r">'||f(d.v17)||'</td><td class="m91-c">&nbsp;</td></tr>
 </table>');
 
-    -- অংশ-৬ঃ হ্রাসকারী সমন্বয় (Notes 29 - 33)
+    -- অংশ-৬: হ্রাসকারী সমন্বয় (Notes 29 - 33)
     sys.htp.p('<table class="m91-tbl">
-<tr><td colspan="4" class="m91-sec-hdr">অংশ-৬ঃ হ্রাসকারী সমন্বয় (মূল্য সংযোজন কর )</td></tr>
+<tr><td colspan="4" class="m91-sec-hdr">অংশ-৬: হ্রাসকারী সমন্বয় (মূল্য সংযোজন কর )</td></tr>
 <tr class="m91-col-hdr"><td style="width:63%;">সমন্বয় ঘটনা</td><td style="width:7%;">নোট</td><td style="width:23%;">পরিমাণ</td><td style="width:7%;">সাবফর্ম নং</td></tr>
 <tr><td>প্রদত্ত সরবরাহ হইতে উৎসে কর্তনের জন্য</td><td class="m91-c">২৯</td><td class="m91-r">'||f(d.v18)||'</td><td class="m91-c">ঙ</td></tr>
 <tr><td>আমদানি পর্যায়ে প্রদেয় আগাম কর</td><td class="m91-c">৩০</td><td class="m91-r">'||f(d.v31)||'</td><td class="m91-c">চ</td></tr>
@@ -121,7 +122,7 @@ BEGIN
 <tr class="m91-tot-row"><td>মোট হ্রাসকারী সমন্বয় (২৯+৩০+৩১+৩২)</td><td class="m91-c">৩৩</td><td class="m91-r">'||f(d.v22)||'</td><td class="m91-c">&nbsp;</td></tr>
 </table>');
 
-    -- অংশ-৭ঃ নীট কর হিসাব (Notes 34 - 45)
+    -- অংশ-৭: নীট কর হিসাব (Notes 34 - 45)
     sys.htp.p('<table class="m91-tbl">
 <tr><td colspan="3" class="m91-sec-hdr">অংশ-৭ নীট কর হিসাব</td></tr>
 <tr class="m91-bold m91-c"><td style="width:63%;">আইটেম</td><td style="width:10%;">নোট</td><td style="width:27%;">পরিমাণ</td></tr>
