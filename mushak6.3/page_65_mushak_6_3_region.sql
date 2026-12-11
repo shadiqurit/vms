@@ -231,12 +231,25 @@ function m63Print(){
     });
   }
   if(!s){window.print();return;}
+  var c=w.cloneNode(true), oi=w.querySelectorAll("img"), ci=c.querySelectorAll("img");
+  for(var i=0;i<oi.length;i++){
+    var u=oi[i].src;
+    try{
+      if(oi[i].complete && oi[i].naturalWidth>0){
+        var v=document.createElement("canvas");
+        v.width=oi[i].naturalWidth; v.height=oi[i].naturalHeight;
+        v.getContext("2d").drawImage(oi[i],0,0);
+        u=v.toDataURL("image/png");
+      }
+    }catch(ex){}
+    ci[i].setAttribute("src",u);
+  }
   var f=document.createElement("iframe");
   f.style.cssText="position:fixed;left:-10000px;top:0;width:196mm;height:285mm;border:0;";
   document.body.appendChild(f);
   var d=f.contentDocument||f.contentWindow.document;
   d.open();
-  d.write("<!DOCTYPE html><html lang=\"bn\"><head><meta charset=\"utf-8\"><style>html,body{margin:0;padding:0;background:#fff;}"+s+"</style></head><body>"+w.outerHTML+"</body></html>");
+  d.write("<!DOCTYPE html><html lang=\"bn\"><head><meta charset=\"utf-8\"><style>html,body{margin:0;padding:0;background:#fff;}"+s+"</style></head><body>"+c.outerHTML+"</body></html>");
   d.close();
   var ok=0;
   function go(){
@@ -247,23 +260,37 @@ function m63Print(){
     f.contentWindow.print();
     setTimeout(function(){if(f.parentNode)f.remove();},60000);
   }
-  if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){setTimeout(go,150);});
-  else setTimeout(go,250);
+  var im=[].slice.call(d.querySelectorAll("img")), n=im.length;
+  function rdy(){
+    if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){setTimeout(go,150);});
+    else setTimeout(go,250);
+  }
+  if(!n) rdy();
+  else{
+    im.forEach(function(x){
+      if(x.complete){ if(--n<=0) rdy(); }
+      else { x.onload=x.onerror=function(){ if(--n<=0) rdy(); }; }
+    });
+    setTimeout(rdy,1500);
+  }
 }
 window.addEventListener("resize",function(){m63FitTable(document);});
 </script>');
 
-    -- Start Report Wrapper & Page
-    sys.htp.p('<div class="m63-wrapper"><div class="m63-page">');
+    -- Start Report Wrapper, Page, and Outer Repeating-Header Shell
+    sys.htp.p('<div class="m63-wrapper"><div class="m63-page"><table class="m63-shell">');
 
-    -- Header Section
-    sys.htp.p('<div class="m63-header">'
-        || '<div class="m63-govt">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>'
-        || '<div class="m63-nbr">জাতীয় রাজস্ব বোর্ড</div>'
-        || '<div class="m63-form-title">কর চালানপত্র</div>'
-        || '<div class="m63-rule">[বিধি ৪০ এর উপবিধি (১) এর দফা (গ) ও দফা (চ) দ্রষ্টব্য]</div>'
-        || '<div class="m63-form-box">মূসক-৬.৩</div>'
-        || '</div>');
+    -- Repeating Page Header (Logo + Govt/NBR/Title + মূসক-৬.৩ repeats on every printed page)
+    sys.htp.p('<thead><tr><td><div class="m63-header">'
+        || '<div class="m63-logo-box"><img src="' || v('APP_FILES') || 'bd_govt_logo.png" alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার"></div>'
+        || '<div class="m63-title-box">'
+        ||   '<div class="m63-govt">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>'
+        ||   '<div class="m63-nbr">জাতীয় রাজস্ব বোর্ড</div>'
+        ||   '<div class="m63-form-title">কর চালানপত্র</div>'
+        ||   '<div class="m63-rule">[বিধি ৪০ এর উপবিধি (১) এর দফা (গ) ও দফা (চ) দ্রষ্টব্য]</div>'
+        || '</div>'
+        || '<div class="m63-meta-box"><div class="m63-form-box">মূসক-৬.৩</div></div>'
+        || '</div></td></tr></thead><tbody><tr><td>');
 
     -- Registered Person (Company) Info
     sys.htp.p('<table class="m63-company-block">'
@@ -283,10 +310,10 @@ window.addEventListener("resize",function(){m63FitTable(document);});
         || '</td>'
         || '<td class="m63-challan-col">'
         ||   '<table class="m63-challan-tbl">'
-        ||     '<tr><td class="m63-challan-lbl">চালানপত্র নম্বর</td><td class="m63-colon">:</td><td class="m63-val">' || e(v_narration) || '</td></tr>'
+        ||     '<tr><td class="m63-challan-lbl">চালানপত্র নম্বর</td><td class="m63-colon">:</td><td class="m63-val m63-nowrap">' || e(v_narration) || '</td></tr>'
         ||     CASE WHEN v_dup_copy IS NOT NULL THEN '<tr><td colspan="3" class="m63-dup-badge">' || e(v_dup_copy) || '</td></tr>' ELSE '<tr><td colspan="3" style="height:12px;"></td></tr>' END
-        ||     '<tr><td class="m63-challan-lbl">ইস্যুর তারিখ</td><td class="m63-colon">:</td><td class="m63-val">' || TO_CHAR(v_delivery_date, 'DD-MON-RR') || '</td></tr>'
-        ||     '<tr><td class="m63-challan-lbl">ইস্যুর সময়</td><td class="m63-colon">:</td><td class="m63-val">' || TO_CHAR(v_pl_time, 'HH:MI AM') || '</td></tr>'
+        ||     '<tr><td class="m63-challan-lbl">ইস্যুর তারিখ</td><td class="m63-colon">:</td><td class="m63-val m63-nowrap">' || TO_CHAR(v_delivery_date, 'DD-MON-RR') || '</td></tr>'
+        ||     '<tr><td class="m63-challan-lbl">ইস্যুর সময়</td><td class="m63-colon">:</td><td class="m63-val m63-nowrap">' || TO_CHAR(v_pl_time, 'HH:MI AM') || '</td></tr>'
         ||   '</table>'
         || '</td>'
         || '</tr></table>');
@@ -385,5 +412,5 @@ window.addEventListener("resize",function(){m63FitTable(document);});
         || '</div>'
         || '</div>');
 
-    sys.htp.p('</div></div><script>if(typeof m63FitTable==="function"){m63FitTable(document);setTimeout(function(){m63FitTable(document);},200);}</script>');
+    sys.htp.p('</td></tr></tbody></table></div></div><script>if(typeof m63FitTable==="function"){m63FitTable(document);setTimeout(function(){m63FitTable(document);},200);}</script>');
 END;
