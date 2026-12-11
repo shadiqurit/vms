@@ -1,9 +1,4 @@
--- ============================================================================
 -- Oracle APEX Page 60 - PL/SQL Dynamic Content Region (Under 32KB)
--- 1. Compile pkg_mushak_9_1.sql in SQL Workshop
--- 2. Paste page_60_inline_css.css into Page 60 -> CSS -> Inline
--- 3. Paste this block into Page 60 -> PL/SQL Dynamic Content Region
--- ============================================================================
 DECLARE
     d pkg_mushak_9_1.t_mushak_9_1_rec;
 
@@ -31,9 +26,9 @@ BEGIN
         p_data       => d
     );
 
-    sys.htp.p('<div class="m91-toolbar"><button type="button" class="m91-btn-print" onclick="window.print();">Print / Save PDF (মূসক-৯.১)</button></div><div class="m91-wrapper">');
+    sys.htp.p('<div class="m91-toolbar"><button type="button" class="m91-btn-print" onclick="m91Print();">Print / Save PDF (মূসক-৯.১)</button></div><script>function m91Print(){var w=document.querySelector(".m91-wrapper");if(!w){window.print();return;}var s="";[].forEach.call(document.querySelectorAll("style"),function(e){if(e.textContent.indexOf(".m91-wrapper")>-1)s+="\n"+e.textContent;});if(!s){[].forEach.call(document.styleSheets,function(t){try{var r=t.cssRules||[];for(var i=0;i<r.length;i++)if(r[i].cssText&&r[i].cssText.indexOf(".m91-wrapper")>-1){s+="\n"+[].map.call(r,function(x){return x.cssText;}).join("\n");break;}}catch(e){}});}if(!s){window.print();return;}var c=w.cloneNode(true),oi=w.querySelectorAll("img"),ci=c.querySelectorAll("img");for(var i=0;i<oi.length;i++){var u=oi[i].src;try{if(oi[i].complete&&oi[i].naturalWidth>0){var v=document.createElement("canvas");v.width=oi[i].naturalWidth;v.height=oi[i].naturalHeight;v.getContext("2d").drawImage(oi[i],0,0);u=v.toDataURL("image/png");}}catch(e){}ci[i].setAttribute("src",u);}var f=document.createElement("iframe");f.style.cssText="position:fixed;left:-10000px;top:0;width:196mm;height:285mm;border:0;";document.body.appendChild(f);var d=f.contentDocument||f.contentWindow.document;d.open();d.write("<!DOCTYPE html><html lang=\"bn\"><head><meta charset=\"utf-8\"><style>html,body{margin:0;padding:0;background:#fff;}"+s+"</style></head><body>"+c.outerHTML+"</body></html>");d.close();var ok=0;function go(){if(ok)return;ok=1;f.contentWindow.onafterprint=function(){f.remove();};f.contentWindow.focus();f.contentWindow.print();setTimeout(function(){if(f.parentNode)f.remove();},60000);}var im=[].slice.call(d.querySelectorAll("img")),n=im.length;function rdy(){if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){setTimeout(go,150);});else setTimeout(go,250);}if(!n)rdy();else{im.forEach(function(x){if(x.complete){if(--n<=0)rdy();}else{x.onload=x.onerror=function(){if(--n<=0)rdy();};}});setTimeout(rdy,1500);}}</script><div class="m91-wrapper">');
 
-    -- ============================= PAGE 1 OF 3 ==============================
+    -- PAGE 1 OF 3
     sys.htp.p('<div class="m91-page">');
     hdr(1);
 
@@ -87,7 +82,7 @@ BEGIN
 <tr><td>সুনির্দিষ্ট কর ভিত্তিক পণ্য/সেবা</td><td>স্থানীয় ক্রয়</td><td class="m91-c">১৮</td><td class="m91-r">'||f(d.v19new)||'</td><td class="m91-r">'||f(d.v18anew)||'</td><td class="m91-c">গ</td></tr>
 </table></div>');
 
-    -- ============================= PAGE 2 OF 3 ==============================
+    -- PAGE 2 OF 3
     sys.htp.p('<div class="m91-page">');
     hdr(2);
 
@@ -140,7 +135,7 @@ BEGIN
 <tr><td>আবগারী শুল্ক</td><td class="m91-c">৪৫</td><td class="m91-r">'||f(d.v45)||'</td></tr>
 </table></div>');
 
-    -- ============================= PAGE 3 OF 3 ==============================
+    -- PAGE 3 OF 3
     sys.htp.p('<div class="m91-page">');
     hdr(3);
 

@@ -24,8 +24,8 @@
 .m91-wrapper {
     font-family: "SolaimanLipi", "Kalpurush", "Noto Sans Bengali", "Nikosh", Arial, sans-serif;
     color: #000;
-    font-size: 12px;
-    line-height: 1.35;
+    font-size: 13px;
+    line-height: 1.38;
 }
 .m91-page {
     width: 210mm;
@@ -52,19 +52,19 @@
 }
 .m91-logo-box { width: 90px; text-align: left; padding-top: 2px; }
 .m91-title-box { flex: 1; text-align: center; }
-.m91-govt { font-size: 17px; font-weight: 600; }
-.m91-nbr  { font-size: 13px; margin-bottom: 5px; }
-.m91-form-title { font-size: 15px; font-weight: 700; }
-.m91-rule { font-size: 11px; }
+.m91-govt { font-size: 18px; font-weight: 600; }
+.m91-nbr  { font-size: 14px; margin-bottom: 5px; }
+.m91-form-title { font-size: 16px; font-weight: 700; }
+.m91-rule { font-size: 12px; }
 .m91-meta-box { width: 115px; text-align: right; }
-.m91-page-no { font-size: 11px; margin-bottom: 6px; font-family: Arial, sans-serif; }
+.m91-page-no { font-size: 12px; margin-bottom: 6px; font-family: Arial, sans-serif; }
 .m91-pill {
     display: inline-block;
     background: #e6e6e6;
     border: 1px solid #555;
     border-radius: 12px;
     padding: 4px 16px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     text-align: center;
 }
@@ -73,7 +73,7 @@
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 6px;
-    table-layout: fixed;
+    table-layout: auto;
 }
 .m91-tbl th, .m91-tbl td {
     border: 1px solid #555;
@@ -85,7 +85,7 @@
     background: #66ffff !important;
     text-align: center;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 14.5px;
     padding: 4px 6px !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -94,7 +94,7 @@
     background: #e2e2e2 !important;
     text-align: center;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 13px;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
 }
@@ -105,7 +105,7 @@
     print-color-adjust: exact;
 }
 .m91-c { text-align: center; }
-.m91-r { text-align: right; font-family: Arial, sans-serif; font-size: 12px; }
+.m91-r { text-align: right; font-family: Arial, sans-serif; font-size: 13px; white-space: nowrap; }
 .m91-bold { font-weight: 700; }
 .m91-colon { text-align: center; font-weight: 700; width: 34px; }
 
@@ -130,25 +130,168 @@
     border-right: 1px solid #555;
     border-bottom: 1px solid #555;
     padding: 5px 7px;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
     line-height: 1.45;
     margin-bottom: 6px;
 }
-.m91-remarks { font-size: 11px; color: #222; padding-left: 4px; }
+.m91-remarks { font-size: 12px; color: #222; padding-left: 4px; }
 
 @media print {
-    @page { size: A4 portrait; margin: 5mm; }
-    body * { visibility: hidden; }
-    .m91-wrapper, .m91-wrapper * { visibility: visible; }
-    .m91-wrapper { position: absolute; left: 0; top: 0; width: 100%; }
-    .m91-toolbar { display: none !important; }
+    @page {
+        size: A4 portrait;
+        margin: 6mm 7mm;
+    }
+
+    /* Completely remove all APEX chrome, sidebars, headers, filters, and footers from layout flow */
+    body *:not(:has(.m91-wrapper)):not(.m91-wrapper):not(.m91-wrapper *),
+    body *:has(.m91-wrapper)::before,
+    body *:has(.m91-wrapper)::after,
+    .t-Header,
+    .t-Body-nav,
+    .t-Body-title,
+    .t-Body-side,
+    .t-Body-info,
+    .t-Body-actions,
+    .t-Footer,
+    .t-Region-header,
+    .apex-rds-container,
+    #apexDevToolbar,
+    .m91-toolbar {
+        display: none !important;
+    }
+
+    /* Reset html, body, and every APEX ancestor container around .m91-wrapper */
+    html,
+    body,
+    body *:has(.m91-wrapper) {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        overflow: visible !important;
+        transform: none !important;
+        left: auto !important;
+        top: auto !important;
+        inset: auto !important;
+    }
+
+    .m91-wrapper {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: "Noto Sans Bengali", "SolaimanLipi", "Kalpurush", "Nikosh", Arial, sans-serif !important;
+        font-size: 12px !important;
+        line-height: 1.24 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Let each page flow naturally inside @page printable area (no fixed 296mm height / no overflow clipping) */
     .m91-page {
-        width: 100%;
-        min-height: auto;
-        margin: 0;
-        padding: 4mm 6mm;
-        box-shadow: none;
-        border: none;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #fff !important;
+        overflow: visible !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+    .m91-page + .m91-page {
+        page-break-before: always !important;
+        break-before: page !important;
+    }
+
+    .m91-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
+
+    .m91-header {
+        padding-top: 2px !important;
+        margin-bottom: 4px !important;
+    }
+    .m91-logo-box {
+        width: 78px !important;
+    }
+    .m91-logo-box img {
+        width: 64px !important;
+        height: auto !important;
+    }
+    .m91-govt { font-size: 16px !important; line-height: 1.35 !important; }
+    .m91-nbr  { font-size: 12.5px !important; margin-bottom: 3px !important; }
+    .m91-form-title { font-size: 14.5px !important; }
+    .m91-rule { font-size: 11px !important; }
+    .m91-meta-box { width: 108px !important; }
+    .m91-page-no { font-size: 11px !important; margin-bottom: 4px !important; }
+    .m91-pill {
+        padding: 2.5px 14px !important;
+        font-size: 14px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .m91-tbl {
+        width: 100% !important;
+        margin-bottom: 4px !important;
+    }
+    .m91-tbl tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .m91-tbl th,
+    .m91-tbl td {
+        padding: 2.3px 5px !important;
+        line-height: 1.22 !important;
+    }
+    .m91-sec-hdr {
+        font-size: 13.5px !important;
+        padding: 2.8px 5px !important;
+    }
+    .m91-col-hdr {
+        font-size: 12px !important;
+    }
+    .m91-r {
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+    .m91-chk {
+        width: 40px !important;
+        height: 11.5px !important;
+        line-height: 10.5px !important;
+    }
+    .m91-chk-row {
+        margin: 1px 0 !important;
+    }
+    .m91-inst-box {
+        padding: 3.5px 6px !important;
+        font-size: 11.4px !important;
+        line-height: 1.26 !important;
+        margin-bottom: 4px !important;
+    }
+    .m91-remarks {
+        font-size: 11px !important;
     }
 }
