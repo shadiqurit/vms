@@ -210,9 +210,20 @@ function m63FitTable(root){
     }
   });
 }
-function m63Print(){
+function m63Print(autoClose){
+  function donePrint(){
+    if(!autoClose) return;
+    setTimeout(function(){
+      window.close();
+      setTimeout(function(){
+        if(!window.closed){
+          if(window.history.length>1) window.history.back();
+        }
+      },200);
+    },150);
+  }
   var w=document.querySelector(".m63-wrapper");
-  if(!w){window.print();return;}
+  if(!w){window.onafterprint=donePrint;window.print();return;}
   var s="";
   [].forEach.call(document.querySelectorAll("style"),function(el){
     if(el.textContent.indexOf(".m63-wrapper")>-1) s+="\n"+el.textContent;
@@ -255,7 +266,10 @@ function m63Print(){
   function go(){
     if(ok)return; ok=1;
     try{ m63FitTable(d); }catch(ex){}
-    f.contentWindow.onafterprint=function(){f.remove();};
+    f.contentWindow.onafterprint=function(){
+      if(f.parentNode) f.remove();
+      donePrint();
+    };
     f.contentWindow.focus();
     f.contentWindow.print();
     setTimeout(function(){if(f.parentNode)f.remove();},60000);
@@ -412,5 +426,19 @@ window.addEventListener("resize",function(){m63FitTable(document);});
         || '</div>'
         || '</div>');
 
-    sys.htp.p('</td></tr></tbody></table></div></div><script>if(typeof m63FitTable==="function"){m63FitTable(document);setTimeout(function(){m63FitTable(document);},200);}</script>');
+    sys.htp.p('</td></tr></tbody></table></div></div><script>'
+        || 'if(typeof m63FitTable==="function"){m63FitTable(document);setTimeout(function(){m63FitTable(document);},200);}'
+        || '(function(){'
+        ||   'var autoPrint=' || CASE WHEN UPPER(NVL(:REQUEST, '')) = 'PRINT' THEN 'true' ELSE 'false' END
+        ||   ' || (window.location.hash==="#autoprint");'
+        ||   'if(!autoPrint || window._m63AutoPrinted) return;'
+        ||   'window._m63AutoPrinted=true;'
+        ||   'function runPrint(){'
+        ||     'if(typeof m63FitTable==="function") m63FitTable(document);'
+        ||     'if(typeof m63Print==="function") m63Print(true);'
+        ||   '}'
+        ||   'if(document.readyState==="complete"){setTimeout(runPrint,300);}'
+        ||   'else{window.addEventListener("load",function(){setTimeout(runPrint,300);});}'
+        || '})();'
+        || '</script>');
 END;
