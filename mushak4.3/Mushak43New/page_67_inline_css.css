@@ -7,9 +7,11 @@
  * ============================================================================ */
 
 .m43n-toolbar {
-    width: 210mm;
+    width: 100%;
+    max-width: 210mm;
     margin: 0 auto 10px auto;
     text-align: right;
+    box-sizing: border-box;
 }
 .m43n-btn-print {
     background: #006a4e;
@@ -30,12 +32,14 @@
     color: #000;
     font-size: 12.5px;
     line-height: 1.4;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-/* Portrait Sheets (Pages 1 & 2) */
+/* Portrait Sheet (Main Form: PART 1 - PART 4 + Special Notes) */
 .m43n-page-portrait {
-    width: 210mm;
-    min-height: 292mm;
+    width: 100%;
+    max-width: 210mm;
     margin: 0 auto 14px auto;
     padding: 10mm 10mm 10mm 10mm;
     background: #fff;
@@ -46,14 +50,20 @@
 
 /* Landscape Sheet (Sub-forms 3a & 3b) */
 .m43n-page-landscape {
-    width: 297mm;
-    min-height: 204mm;
+    width: 100%;
+    max-width: 297mm;
     margin: 0 auto 14px auto;
     padding: 9mm 9mm 9mm 9mm;
     background: #fff;
     box-sizing: border-box;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     border: 1px solid #d9d9d9;
+}
+
+.m43n-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Header Block */
@@ -283,8 +293,8 @@
 .m43n-r { text-align: right; white-space: nowrap; }
 
 .m43n-empty {
-    width: 210mm;
-    max-width: 100%;
+    width: 100%;
+    max-width: 210mm;
     margin: 20px auto;
     padding: 24px;
     text-align: center;
@@ -292,6 +302,59 @@
     border: 1px solid #d9d9d9;
     font-size: 14px;
     color: #555;
+    box-sizing: border-box;
+}
+
+/* ============================================================================
+ * Responsive Screen Styles (Tablet & Mobile)
+ * ============================================================================ */
+@media screen and (max-width: 900px) {
+    .m43n-page-portrait,
+    .m43n-page-landscape {
+        padding: 14px 12px;
+        box-shadow: none;
+    }
+    .m43n-sub-tbl {
+        min-width: 780px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .m43n-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+    .m43n-logo-box {
+        width: auto;
+    }
+    .m43n-logo-box img {
+        width: 58px;
+    }
+    .m43n-title-box {
+        flex: 1 1 100%;
+        order: 3;
+        padding-top: 2px;
+    }
+    .m43n-meta-box {
+        width: auto;
+        padding-top: 8px;
+    }
+    .m43n-tbl td,
+    .m43n-tbl th {
+        padding: 6px 6px;
+        font-size: 12px;
+    }
+    .m43n-lbl {
+        width: 44%;
+    }
+    .m43n-colon {
+        width: 4%;
+    }
+    .m43n-val,
+    .m43n-val-num {
+        width: 52%;
+    }
 }
 
 /* ============================================================================
@@ -397,70 +460,78 @@
     }
 
     .m43n-header {
-        margin-bottom: 8px !important;
+        margin-bottom: 6px !important;
     }
     .m43n-logo-box {
-        width: 95px !important;
+        width: 82px !important;
     }
     .m43n-logo-box img {
-        width: 66px !important;
+        width: 58px !important;
     }
     .m43n-meta-box {
-        width: 95px !important;
-        padding-top: 18px !important;
+        width: 88px !important;
+        padding-top: 12px !important;
     }
     .m43n-form-box {
-        padding: 5px 10px !important;
-        font-size: 12.5px !important;
+        padding: 4px 8px !important;
+        font-size: 11.5px !important;
     }
     .m43n-govt {
-        font-size: 13px !important;
-        margin-bottom: 3px !important;
+        font-size: 12px !important;
+        margin-bottom: 2px !important;
     }
     .m43n-nbr {
-        font-size: 13px !important;
-        margin-bottom: 10px !important;
+        font-size: 12px !important;
+        margin-bottom: 6px !important;
     }
     .m43n-form-title {
-        font-size: 12.5px !important;
+        font-size: 11.5px !important;
     }
     .m43n-rule {
-        font-size: 11.5px !important;
+        font-size: 10.5px !important;
     }
 
     .m43n-tbl {
         width: 100% !important;
         max-width: 100% !important;
-        margin-bottom: 12px !important;
+        margin-bottom: 7px !important;
     }
     .m43n-tbl td,
     .m43n-tbl th {
-        padding: 5.5px 8px !important;
-        font-size: 11.5px !important;
-        line-height: 1.35 !important;
+        padding: 3.5px 6px !important;
+        font-size: 10.5px !important;
+        line-height: 1.28 !important;
     }
     .m43n-sec-hdr {
-        padding: 7px 8px !important;
-        font-size: 12px !important;
+        padding: 4.5px 6px !important;
+        font-size: 11px !important;
     }
     .m43n-decl-cell {
-        padding: 9px 8px !important;
+        padding: 6px 6px !important;
     }
     .m43n-decl-text {
-        font-size: 11px !important;
-        line-height: 1.38 !important;
+        font-size: 10px !important;
+        line-height: 1.3 !important;
     }
     .m43n-notes-box {
-        padding: 9px 10px !important;
-        margin-top: 12px !important;
+        padding: 6px 8px !important;
+        margin-top: 7px !important;
     }
     .m43n-notes-title {
-        font-size: 11.5px !important;
-        margin-bottom: 5px !important;
+        font-size: 10.5px !important;
+        margin-bottom: 3px !important;
     }
     .m43n-notes-tbl td {
-        font-size: 10.5px !important;
-        line-height: 1.35 !important;
+        font-size: 9.8px !important;
+        line-height: 1.28 !important;
+        padding: 1px 3px !important;
+    }
+    .m43n-keep-together {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .m43n-table-scroll {
+        overflow: visible !important;
     }
 
     .m43n-sub-title {

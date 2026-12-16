@@ -260,7 +260,8 @@ function m43nPrint(autoClose){
     sys.htp.p('<div class="m43n-wrapper">');
 
     -- ========================================================================
-    -- PAGE 1 (A4 PORTRAIT): Header + PART 1 + PART 2
+    -- MAIN FORM (A4 PORTRAIT): Header + PART 1 + PART 2 + PART 3 + PART 4 + Notes
+    -- Flows naturally (no forced break between PART 2 and PART 3)
     -- ========================================================================
     sys.htp.p('<div class="m43n-page-portrait">');
 
@@ -298,15 +299,8 @@ function m43nPrint(autoClose){
         || '<tr><td class="m43n-lbl">h. MRP (BDT) (if applicable)</td><td class="m43n-colon">:</td><td class="m43n-val-num">' || CASE WHEN NVL(v_retail_price, 0) > 0 THEN fmt_4(v_retail_price) ELSE '' END || '</td></tr>'
         || '</table>');
 
-    sys.htp.p('</div>'); -- End Page 1 (Portrait)
-
-    -- ========================================================================
-    -- PAGE 2 (A4 PORTRAIT): PART 3 Summary + PART 4 Declaration + Special Notes
-    -- ========================================================================
-    sys.htp.p('<div class="m43n-page-portrait">');
-
     -- PART - 3: INFORMATION ON INPUT (RAW MATERIALS AND SERVICES)
-    sys.htp.p('<table class="m43n-tbl">'
+    sys.htp.p('<table class="m43n-tbl m43n-keep-together">'
         || '<tr><td colspan="3" class="m43n-sec-hdr">PART - 3: INFORMATION ON INPUT (RAW MATERIALS AND SERVICES) <span class="m43n-req">*</span></td></tr>'
         || '<tr><td colspan="3">a. Please click <a href="#m43n-raw-materials" class="m43n-link">here</a> to fill in the table of &ldquo;Details of Raw Materials&rdquo; <span class="m43n-req">*</span></td></tr>'
         || '<tr><td class="m43n-lbl">Total Raw Materials Price</td><td class="m43n-colon">:</td><td class="m43n-val-num">' || fmt_4(v_sum_price) || '</td></tr>'
@@ -315,7 +309,7 @@ function m43nPrint(autoClose){
         || '</table>');
 
     -- PART - 4 : DECLARATION
-    sys.htp.p('<table class="m43n-tbl">'
+    sys.htp.p('<table class="m43n-tbl m43n-keep-together">'
         || '<tr><td colspan="3" class="m43n-sec-hdr">PART - 4 : DECLARATION <span class="m43n-req">*</span></td></tr>'
         || '<tr><td class="m43n-lbl">Name <span class="m43n-req">*</span></td><td class="m43n-colon">:</td><td class="m43n-val">' || e(c_decl_name) || '</td></tr>'
         || '<tr><td class="m43n-lbl">Designation <span class="m43n-req">*</span></td><td class="m43n-colon">:</td><td class="m43n-val">' || e(c_decl_desig) || '</td></tr>'
@@ -340,7 +334,7 @@ function m43nPrint(autoClose){
         || '</table>'
         || '</div>');
 
-    sys.htp.p('</div>'); -- End Page 2 (Portrait)
+    sys.htp.p('</div>'); -- End Main Form (Portrait)
 
     -- ========================================================================
     -- SUB-FORMS (A4 LANDSCAPE): PART 3a Raw Materials + PART 3b Value Additions
@@ -349,7 +343,7 @@ function m43nPrint(autoClose){
 
     -- Sub-form of PART - 3: a. Details of Raw Materials
     sys.htp.p('<div id="m43n-raw-materials" class="m43n-sub-title">Sub-form of PART - 3: a. Details of Raw Materials <span class="m43n-req">*</span></div>');
-    sys.htp.p('<table class="m43n-sub-tbl">'
+    sys.htp.p('<div class="m43n-table-scroll"><table class="m43n-sub-tbl">'
         || '<colgroup>'
         ||   '<col style="width:9.5%;">'   -- Goods/ Service Code
         ||   '<col style="width:14.0%;">'  -- Description of Goods/Service
@@ -393,11 +387,11 @@ function m43nPrint(autoClose){
         || '<td class="m43n-c">Total</td>'
         || '<td class="m43n-r">' || fmt_4(v_sum_price) || '</td>'
         || '<td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>'
-        || '</tr></tbody></table>');
+        || '</tr></tbody></table></div>');
 
     -- Sub-form of PART - 3: b. Areas of Value Additions
     sys.htp.p('<div id="m43n-value-additions" class="m43n-sub-title m43n-sub-spacer">Sub-form of PART - 3: b. Areas of Value Additions <span class="m43n-req">*</span></div>');
-    sys.htp.p('<table class="m43n-sub-tbl">'
+    sys.htp.p('<div class="m43n-table-scroll"><table class="m43n-sub-tbl">'
         || '<colgroup>'
         ||   '<col style="width:33.3%;">'  -- Value Addition Items
         ||   '<col style="width:33.3%;">'  -- Value
@@ -422,7 +416,7 @@ function m43nPrint(autoClose){
         || '<td class="m43n-c">Total</td>'
         || '<td class="m43n-r">' || fmt_4(v_sum_exp_price) || '</td>'
         || '<td>&nbsp;</td>'
-        || '</tr></tbody></table>');
+        || '</tr></tbody></table></div>');
 
     sys.htp.p('</div>'); -- End Landscape Sub-forms
     sys.htp.p('</div>'); -- End Wrapper
