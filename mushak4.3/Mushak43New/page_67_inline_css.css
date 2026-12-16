@@ -1,0 +1,507 @@
+/* ============================================================================
+ * Oracle APEX Page 67 -> CSS -> Inline
+ * Styles for MUSHAK-4.3 (New NBR Online Format)
+ * Matches Mushak43New reference:
+ *   - Main Form (PART 1 - PART 4 + Special Notes): A4 Portrait
+ *   - Sub-forms (PART 3a Raw Materials & PART 3b Value Additions): A4 Landscape
+ * ============================================================================ */
+
+.m43n-toolbar {
+    width: 210mm;
+    margin: 0 auto 10px auto;
+    text-align: right;
+}
+.m43n-btn-print {
+    background: #006a4e;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.m43n-btn-print:hover {
+    background: #00523c;
+}
+
+.m43n-wrapper {
+    font-family: Arial, Helvetica, "Segoe UI", sans-serif;
+    color: #000;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+/* Portrait Sheets (Pages 1 & 2) */
+.m43n-page-portrait {
+    width: 210mm;
+    min-height: 292mm;
+    margin: 0 auto 14px auto;
+    padding: 10mm 10mm 10mm 10mm;
+    background: #fff;
+    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    border: 1px solid #d9d9d9;
+}
+
+/* Landscape Sheet (Sub-forms 3a & 3b) */
+.m43n-page-landscape {
+    width: 297mm;
+    min-height: 204mm;
+    margin: 0 auto 14px auto;
+    padding: 9mm 9mm 9mm 9mm;
+    background: #fff;
+    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    border: 1px solid #d9d9d9;
+}
+
+/* Header Block */
+.m43n-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.m43n-logo-box {
+    width: 115px;
+    text-align: left;
+}
+.m43n-logo-box img {
+    width: 78px;
+    height: auto;
+    display: block;
+}
+.m43n-title-box {
+    flex: 1;
+    text-align: center;
+    padding-top: 6px;
+}
+.m43n-govt {
+    font-size: 14.5px;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+.m43n-nbr {
+    font-size: 14.5px;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+.m43n-form-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+.m43n-rule {
+    font-size: 12.5px;
+    font-weight: 400;
+}
+.m43n-meta-box {
+    width: 115px;
+    text-align: right;
+    padding-top: 26px;
+}
+.m43n-form-box {
+    display: inline-block;
+    border: 1.5px solid #000;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #fff;
+    white-space: nowrap;
+}
+
+/* Main Form Section Tables (PART 1 - PART 4) */
+.m43n-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 18px;
+}
+.m43n-tbl td,
+.m43n-tbl th {
+    border: 1px solid #222;
+    padding: 8px 10px;
+    vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.m43n-sec-hdr {
+    background: #ccffcc;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 10px !important;
+    letter-spacing: 0.1px;
+}
+.m43n-lbl {
+    width: 38.5%;
+    text-align: left;
+}
+.m43n-colon {
+    width: 3.5%;
+    text-align: center;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}
+.m43n-val {
+    width: 58%;
+    text-align: left;
+}
+.m43n-val-num {
+    width: 58%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.m43n-req {
+    color: #d90000;
+    font-weight: 700;
+}
+.m43n-link {
+    color: #5b9bd5;
+    text-decoration: underline;
+    font-weight: 400;
+    cursor: pointer;
+}
+.m43n-link:hover {
+    color: #2f6ea5;
+}
+
+/* PART 4 Declaration Checkbox Cell */
+.m43n-decl-cell {
+    padding: 14px 10px !important;
+}
+.m43n-decl-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.m43n-chk-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 1.2px solid #222;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+}
+.m43n-decl-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* Special Notes Box */
+.m43n-notes-box {
+    border: 1px solid #222;
+    padding: 12px 14px;
+    margin-top: 22px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.m43n-notes-title {
+    font-size: 13px;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+.m43n-notes-tbl {
+    width: 100%;
+    border-collapse: collapse;
+}
+.m43n-notes-tbl td {
+    border: none;
+    padding: 2px 4px;
+    vertical-align: top;
+    font-size: 12px;
+    line-height: 1.45;
+}
+.m43n-note-num {
+    width: 36px;
+    font-weight: 700;
+    text-align: right;
+    padding-right: 12px !important;
+}
+.m43n-note-txt {
+    font-style: italic;
+}
+
+/* Sub-form Headings & Tables (PART 3a & PART 3b) */
+.m43n-sub-title {
+    font-size: 14px;
+    font-weight: 700;
+    font-style: italic;
+    margin: 4px 0 8px 0;
+}
+.m43n-sub-spacer {
+    margin-top: 24px;
+}
+.m43n-sub-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 14px;
+}
+.m43n-sub-tbl th,
+.m43n-sub-tbl td {
+    border: 1px solid #222;
+    padding: 6px 6px;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.m43n-sub-tbl thead th {
+    background: #cce5b8;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    padding: 8px 6px;
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+.m43n-sub-tbl tbody td {
+    font-variant-numeric: tabular-nums;
+}
+.m43n-sub-tbl tbody tr.m43n-sub-tot td {
+    font-weight: 700;
+    vertical-align: middle;
+    padding: 8px 6px;
+}
+
+.m43n-c { text-align: center; }
+.m43n-l { text-align: left; }
+.m43n-r { text-align: right; white-space: nowrap; }
+
+.m43n-empty {
+    width: 210mm;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    font-size: 14px;
+    color: #555;
+}
+
+/* ============================================================================
+ * Print Styles: Mixed A4 Portrait (Main Form) + A4 Landscape (Sub-forms)
+ * Sized to fit 100% (Default) scale cleanly with no clipping
+ * ============================================================================ */
+@page {
+    size: A4 portrait;
+    margin: 7mm 7mm 7mm 7mm;
+}
+@page m43n_portrait {
+    size: A4 portrait;
+    margin: 7mm 7mm 7mm 7mm;
+}
+@page m43n_landscape {
+    size: A4 landscape;
+    margin: 6mm 6mm 6mm 6mm;
+}
+
+@media print {
+    body *:not(:has(.m43n-wrapper)):not(.m43n-wrapper):not(.m43n-wrapper *),
+    body *:has(.m43n-wrapper)::before,
+    body *:has(.m43n-wrapper)::after,
+    .t-Header,
+    .t-Body-nav,
+    .t-Body-title,
+    .t-Body-side,
+    .t-Body-info,
+    .t-Body-actions,
+    .t-Footer,
+    .t-Region-header,
+    .apex-rds-container,
+    #apexDevToolbar,
+    .m43n-toolbar {
+        display: none !important;
+    }
+
+    html,
+    body,
+    body *:has(.m43n-wrapper) {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        overflow: visible !important;
+        transform: none !important;
+        left: auto !important;
+        top: auto !important;
+        inset: auto !important;
+    }
+
+    .m43n-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        font-size: 11px !important;
+        line-height: 1.32 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .m43n-page-portrait {
+        page: m43n_portrait;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .m43n-page-landscape {
+        page: m43n_landscape;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+    }
+
+    .m43n-header {
+        margin-bottom: 8px !important;
+    }
+    .m43n-logo-box {
+        width: 95px !important;
+    }
+    .m43n-logo-box img {
+        width: 66px !important;
+    }
+    .m43n-meta-box {
+        width: 95px !important;
+        padding-top: 18px !important;
+    }
+    .m43n-form-box {
+        padding: 5px 10px !important;
+        font-size: 12.5px !important;
+    }
+    .m43n-govt {
+        font-size: 13px !important;
+        margin-bottom: 3px !important;
+    }
+    .m43n-nbr {
+        font-size: 13px !important;
+        margin-bottom: 10px !important;
+    }
+    .m43n-form-title {
+        font-size: 12.5px !important;
+    }
+    .m43n-rule {
+        font-size: 11.5px !important;
+    }
+
+    .m43n-tbl {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 12px !important;
+    }
+    .m43n-tbl td,
+    .m43n-tbl th {
+        padding: 5.5px 8px !important;
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
+    }
+    .m43n-sec-hdr {
+        padding: 7px 8px !important;
+        font-size: 12px !important;
+    }
+    .m43n-decl-cell {
+        padding: 9px 8px !important;
+    }
+    .m43n-decl-text {
+        font-size: 11px !important;
+        line-height: 1.38 !important;
+    }
+    .m43n-notes-box {
+        padding: 9px 10px !important;
+        margin-top: 12px !important;
+    }
+    .m43n-notes-title {
+        font-size: 11.5px !important;
+        margin-bottom: 5px !important;
+    }
+    .m43n-notes-tbl td {
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+    }
+
+    .m43n-sub-title {
+        font-size: 12px !important;
+        margin: 2px 0 6px 0 !important;
+    }
+    .m43n-sub-spacer {
+        margin-top: 16px !important;
+    }
+    .m43n-sub-tbl {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+        margin-bottom: 10px !important;
+    }
+    .m43n-sub-tbl thead {
+        display: table-header-group !important;
+    }
+    .m43n-sub-tbl thead th {
+        font-size: 10.5px !important;
+        padding: 5px 4px !important;
+        line-height: 1.25 !important;
+    }
+    .m43n-sub-tbl td {
+        font-size: 10px !important;
+        padding: 4px 4px !important;
+        line-height: 1.28 !important;
+    }
+    .m43n-sub-tbl tbody tr.m43n-sub-tot td {
+        padding: 5px 4px !important;
+    }
+    .m43n-r {
+        letter-spacing: -0.2px;
+    }
+
+    .m43n-sub-tbl tr,
+    .m43n-tbl tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .m43n-link {
+        color: #5b9bd5 !important;
+    }
+}
