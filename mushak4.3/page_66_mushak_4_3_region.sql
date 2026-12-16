@@ -1,20 +1,19 @@
 -- ============================================================================
--- Oracle APEX - PL/SQL Dynamic Content Region: MUSHAK-4.3 (মূসক-৪.৩)
+-- Oracle APEX Page 66 - PL/SQL Dynamic Content Region: MUSHAK-4.3 (মূসক-৪.৩)
 -- Input-Output Coefficient Declaration / উপকরণ-উৎপাদ সম্পর্ক বা সহগ ঘোষণা
 -- Source queries & layout migrated from mushak43_1_APEX.xml / mushak43_1_APEX.jsp
 --
 -- Required APEX Items:
 --   :G_COMPANY_ID  -> Application Item (Company ID)
---   :P_SL_NO       -> Page Item holding VAT_FORMULATION.VAT_FORMULA_SLNO
---                     (replace :P_SL_NO with your page item, e.g. :P70_SL_NO)
+--   :P66_SL_NO     -> Page 66 Item holding VAT_FORMULATION.VAT_FORMULA_SLNO
 --
--- Setup:
+-- Setup (Page 66):
 --   1. Create a "PL/SQL Dynamic Content" region and paste this block as Source.
---   2. Paste mushak_4_3_inline_css.css into Page -> CSS -> Inline.
+--   2. Paste page_66_inline_css.css into Page 66 -> CSS -> Inline.
 -- ============================================================================
 DECLARE
     v_company_id     NUMBER        := TO_NUMBER(:G_COMPANY_ID);
-    v_sl_no          VARCHAR2(100) := :P_SL_NO;
+    v_sl_no          VARCHAR2(100) := :P66_SL_NO;
 
     -- Company Info (CF_company_name, CF_address, CF_vat)
     v_company_name   company.company_name%TYPE;
